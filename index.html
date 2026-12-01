@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#050817">
+  <meta name="description" content="SKYFORCE: VOID RUSH - 3D arcade space combat.">
+  <title>SKYFORCE</title>
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- Three.js browser build: no npm or bundler required -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <!-- Game scripts: load in this exact order -->
+  <script defer src="./js/ui.js"></script>
+  <script defer src="./js/effects.js"></script>
+  <script defer src="./js/weapons.js"></script>
+  <script defer src="./js/player.js"></script>
+  <script defer src="./js/enemies.js"></script>
+  <script defer src="./js/game.js"></script>
+  <script defer src="./js/main.js"></script>
+</head>
+<body>
+  <main id="game">
+    <div id="game-canvas"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+          <div class="brand-name">SKYFORCE</div>
+          <div class="brand-sub">VOID//RUSH</div>
+        </div>
+      </div>
+
+      <div class="top-status">
+        <div class="status-block">
+          <span class="micro-label">MISSION</span>
+          <strong id="mission">01</strong>
+        </div>
+        <div class="status-block">
+          <span class="micro-label">SYSTEM</span>
+          <strong class="online"><i></i> ONLINE</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="hud">
+      <div class="hud-box">
+        <span class="hud-label">SCORE</span>
+        <strong id="score">000000</strong>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">WAVE</span>
+        <strong id="wave">01</strong>
+      </div>
+      <div class="hud-box health-box">
+        <span class="hud-label">HULL INTEGRITY</span>
+        <div class="bar"><div id="health-fill"></div></div>
+        <span id="health-text">100%</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">KILLS</span>
+        <strong id="kills">000</strong>
+      </div>
+    </section>
+
+    <div class="boss-hud hidden" id="boss-hud">
+      <div class="boss-title">HOSTILE SIGNATURE — BOSS</div>
+      <div class="boss-bar"><div id="boss-fill"></div></div>
+    </div>
+
+    <div class="crosshair" id="crosshair">
+      <span></span>
+    </div>
+
+    <div class="damage-flash" id="damage-flash"></div>
+
+    <section class="overlay" id="start-screen">
+      <div class="overlay-card">
+        <div class="eyebrow"><i></i> DEEP SPACE COMBAT SIMULATION</div>
+        <div class="title-mark">✦</div>
+        <h1>VOID<span>//</span>RUSH</h1>
+        <p class="subtitle">THE LAST LINE OF DEFENCE</p>
+        <p class="description">
+          Enter hostile space. Destroy enemy fighters.
+          Survive the void.
+        </p>
+        <button class="primary-button" id="start-button">
+          <span>▶</span> START MISSION
+        </button>
+        <div class="controls-hint">
+          <span>WASD / ARROWS</span>
+          <i></i>
+          <span>MOUSE / TOUCH TO MOVE</span>
+          <i></i>
+          <span>SPACE / HOLD TO FIRE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="overlay hidden" id="game-over-screen">
+      <div class="overlay-card">
+        <div class="eyebrow danger"><i></i> SIGNAL LOST</div>
+        <h1>MISSION<span>//</span>FAILED</h1>
+        <p class="subtitle">YOUR SHIP HAS BEEN DESTROYED</p>
+        <div class="final-score">
+          <span>FINAL SCORE</span>
+          <strong id="final-score">000000</strong>
+        </div>
+        <button class="primary-button" id="restart-button">
+          <span>↻</span> RETRY MISSION
+        </button>
+      </div>
+    </section>
+
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="move-pad">
+        <span class="pad-label">MOVE</span>
+        <div class="pad-ring">
+          <div class="pad-stick" id="pad-stick"></div>
+        </div>
+      </div>
+      <button class="fire-button" id="fire-button">FIRE</button>
+    </div>
+
+    <footer class="bottom-bar">
+      <span>SKYFORCE DEFENCE NETWORK</span>
+      <span>SECTOR 07 — UNKNOWN SPACE</span>
+      <span>BUILD 2.0.0</span>
+    </footer>
+  </main>
+</body>
+</html>
